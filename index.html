@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ximena 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.hidden { display: none; }
+
+.container {
+    padding: 30px;
+    animation: fadeIn 2s ease;
+}
+
+h1 { font-size: 3em; }
+
+p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: 15px auto;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 40vh;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+}
+
+/* galería */
+.gallery img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* corazones */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOTÓN -->
+<div id="inicio">
+    <button onclick="mostrar()">💌 Ábreme Ximena 💌</button>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido" class="hidden container">
+
+<h1>🎉 Feliz Cumpleaños Ximena 🎉</h1>
+
+<p>
+Hoy es un día demasiado especial porque nació la mejor amiga que alguien podría tener 💖  
+y de verdad no sé qué haría sin ti.
+</p>
+
+<p>
+Gracias por cada risa, cada consejo, cada momento y cada locura que hemos vivido 🫶  
+eres de esas personas que hacen todo más bonito.
+</p>
+
+<p>
+Contigo todo es mejor, y cada recuerdo que tenemos juntas es de los más valiosos que tengo 🥹✨  
+literalmente haces mi vida más feliz.
+</p>
+
+<p>
+Eres una persona increíble, fuerte, linda y especial, y ojalá nunca olvides lo mucho que vales 💕  
+porque mereces TODO lo bueno de este mundo.
+</p>
+
+<p>
+Quiero que sepas que siempre voy a estar para ti, pase lo que pase 💖  
+porque una amistad como la nuestra no se encuentra dos veces.
+</p>
+
+<p>
+Te amo demasiado Ximena 💌 nunca cambies.
+</p>
+
+<p><strong>Att: Paulina 💖</strong></p>
+
+<h2>📸 Nosotras 💕</h2>
+<div class="gallery">
+    <img src="https://picsum.photos/300/300?random=1">
+    <img src="https://picsum.photos/300/300?random=2">
+    <img src="https://picsum.photos/300/300?random=3">
+</div>
+
+</div>
+
+<!-- música -->
+<audio id="musica" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+
+function mostrar() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("contenido").classList.remove("hidden");
+    document.getElementById("musica").play();
+
+    // corazones
+    for (let i = 0; i < 60; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
